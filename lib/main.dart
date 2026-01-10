@@ -1,41 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import 'providers/recipe_provider.dart';
-import 'providers/photo_provider.dart';
-import 'screens/home_screen.dart';
+import 'providers/material_provider.dart';
+import 'screens/login_screen.dart';
 import 'services/supabase_service.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Supabase
-  // Note: Ensure you have set your Supabase URL and Anon Key in lib/services/supabase_service.dart
-  await SupabaseService.initialize();
-
-  runApp(const FoodieQuestApp());
+    // Initialize Supabase dengan penanganan error
+    await SupabaseService.initialize();
+    
+    runApp(const MaterkuApp());
+  } catch (e) {
+    debugPrint('Initialization error: $e');
+    // Tetap jalankan app agar tidak langsung force close, 
+    // tapi tampilkan pesan error nantinya jika perlu
+    runApp(const MaterkuApp());
+  }
 }
 
-class FoodieQuestApp extends StatelessWidget {
-  const FoodieQuestApp({super.key});
+class MaterkuApp extends StatelessWidget {
+  const MaterkuApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => RecipeProvider()),
-        ChangeNotifierProvider(create: (_) => PhotoProvider()),
+        ChangeNotifierProvider(create: (_) => MaterialProvider()),
       ],
       child: MaterialApp(
-        title: 'FoodieQuest',
+        title: 'Materku',
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
           useMaterial3: true,
-          textTheme: const TextTheme(
-            headlineSmall: TextStyle(fontWeight: FontWeight.bold),
+          inputDecorationTheme: const InputDecorationTheme(
+            border: OutlineInputBorder(),
+            filled: true,
           ),
         ),
-        home: const HomeScreen(),
+        home: const LoginScreen(), 
       ),
     );
   }

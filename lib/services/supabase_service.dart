@@ -2,8 +2,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseService {
   // TODO: Replace with your actual Supabase URL and Anon Key
-  static const String supabaseUrl = 'https://ufgxlzsjdauagysanmib.supabase.co';
-  static const String supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVmZ3hsenNqZGF1YWd5c2FubWliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY5OTE3NDQsImV4cCI6MjA4MjU2Nzc0NH0.Ccdkxhiu4TY7EuHpG80uiNlwwYy6-h8nenJKGSlzhTA';
+  static const String supabaseUrl = 'https://morfxvarvlxjuoeysllm.supabase.co';
+  static const String supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1vcmZ4dmFydmx4anVvZXlzbGxtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc4NjgzNzcsImV4cCI6MjA4MzQ0NDM3N30.4ry35EiklWwuZcyl8pC8AMA0QuvcXmEb4m0h2OIwJOg';
 
   static SupabaseClient get client => Supabase.instance.client;
 

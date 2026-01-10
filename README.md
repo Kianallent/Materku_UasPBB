@@ -1,48 +1,79 @@
-Anda baru saja menerima tanggung jawab untuk melanjutkan pengembangan aplikasi FoodieQuest dari developer sebelumnya yang meninggalkan proyek secara mendadak. Sayangnya, beliau meninggalkan kode dalam keadaan yang cukup "berantakan" dan penuh dengan _bug_.
+# 📚 MaterKu - Aplikasi Repository Materi Pembelajaran
 
-Aplikasi ini seharusnya memiliki fitur:
+MaterKu adalah aplikasi berbasis Flutter yang dirancang untuk memudahkan mahasiswa atau siswa dalam menyimpan, mengelola, dan berbagi materi pembelajaran secara terpusat. Aplikasi ini terintegrasi dengan **Supabase Cloud** untuk memastikan data materi selalu sinkron dan aman.
 
-1.  **Daftar Resep**: Menampilkan resep masakan dari server.
-2.  **Detail Resep**: Melihat detail bahan dan instruksi.
-3.  **Favorit**: Menandai resep sebagai favorit.
-4.  **Galeri Foto**: Menampilkan foto makanan yang diunggah pengguna.
-5.  **Upload Foto**: Mengunggah foto makanan baru.
+## 📱 Demo Tangkapan Layar
+Berikut adalah tampilan aplikasi MaterKu:
 
-Saat ini, aplikasi tersebut **bahkan mungkin tidak bisa dijalankan (build)**, dan jika bisa dijalankan, banyak fitur yang _crash_ atau tidak berfungsi semestinya.
+| Login | Dashboard | Menu Pencarian |
+| :---: | :---: | :---: |
+| ![Login](screenshots/login.jpeg) | ![Dashboard](screenshots/Dashboard.jpeg) | ![Menu Pencarian](screenshots/MenuPencarian.jpeg) |
 
-## Tugas Anda
+| Materi di Kelas | Materi Favorit | Materi Populer |
+| :---: | :---: | :---: |
+| ![Materi di Kelas](screenshots/MateridiKelas.jpeg) | ![Materi Favorit](screenshots/MateriFavorit.jpeg) | ![Materi Populer](screenshots/MateriPopuler.jpeg) |
 
-Tugas Anda adalah melakukan **Debugging** dan **Refactor** (jika perlu) untuk membuat aplikasi ini berjalan dengan normal dan bebas dari _error_.
+| Melihat Materi | Unggah Materi |
+| :---: | :---: |
+| ![Melihat Materi](screenshots/MelihatMateri.jpeg) | ![Unggah Materi](screenshots/UnggahMateri.jpeg) |
 
-### Langkah-langkah:
+## 🔗 Tautan Pengujian (APK)
+Anda dapat mengunduh file APK untuk pengujian langsung melalui tautan di bawah ini:
+👉 [**Download MaterKu APK**](https://drive.google.com/file/d/1W1N4wO3MhaMwxsgxdSmx61oE0SZK7RKf/view?usp=sharing)
 
-1. **Setup Supabase**: ikuti langkah-langkah setup supabase dulu di [SETUP_SUPABASE.md](SETUP_SUPABASE.md).
-2. **Analisis Error**: Jalankan aplikasi dan perhatikan pesan error di konsol (Console/Logcat).
-3. **Perbaiki Build Error**: Pastikan aplikasi bisa di-_install_ dan dijalankan di emulator/device.
-4. **Uji Fitur**: Coba setiap fitur satu per satu:
-   - Apakah daftar resep muncul?
-   - Apakah detail resep aman?
-   - Apakah fitur favorit berfungsi (ikon berubah warna)?
-   - Apakah foto bisa dilihat?
-   - Apakah upload foto berhasil?
-5. **Perbaiki Bug**: Temukan penyebab masalah dan perbaiki kodenya. Masalah bisa tersebar di berbagai layer:
-   - _Dependency management_ (`pubspec.yaml`)
-   - _Data Models_ (Parsing JSON)
-   - _API & Services_ (Koneksi ke server/storage)
-   - _State Management_ (Provider)
-   - _UI & Validation_ (Tampilan dan Input)
+---
 
-## Kriteria Keberhasilan
+## 🚀 Cara Menjalankan Aplikasi
 
-Aplikasi dianggap "selesai" jika:
+### Persyaratan:
+*   Flutter SDK (Versi terbaru)
+*   Android Studio / VS Code
+*   Koneksi Internet
 
-- `flutter pub get` berhasil tanpa konflik.
-- Aplikasi berjalan tanpa _crash_ saat dibuka.
-- Daftar resep tampil dengan gambar dan teks yang benar.
-- Masuk ke detail resep tidak _crash_.
-- Menekan tombol "Love/Favorite" memperbarui UI secara instan.
-- Tab "Photos" menampilkan gambar, bukan _loading_ selamanya.
-- Halaman "Upload Photo" memvalidasi input dengan benar (tombol aktif saat ada gambar).
-- Upload foto berhasil dan muncul di galeri.
+### Langkah Instalasi:
+1.  **Clone Repository:**
+    ```bash
+    git clone https://github.com/Kianallent/Materku_UasPBB.git
+    cd MaterKu
+    ```
+2.  **Install Dependencies:**
+    ```bash
+    flutter pub get
+    ```
+3.  **Konfigurasi Supabase:**
+    Pastikan kredensial di `lib/services/supabase_service.dart` sudah sesuai dengan proyek Supabase Anda.
+4.  **Jalankan Aplikasi:**
+    ```bash
+    flutter run
+    ```
+5. **Untuk masuk aplikasinya mengguanakan Nim:A11.2023.15402,dengan password:allentudinus**
 
-Selamat bekerja dan _happy debugging_!
+---
+
+## 📊 Skema Basis Data
+Aplikasi ini menggunakan **Supabase (PostgreSQL)**. Berikut adalah skema tabel utama:
+
+### Tabel: `materials`
+| Kolom | Tipe Data | Deskripsi |
+| :--- | :--- | :--- |
+| `id` | int8 (PK) | ID unik materi |
+| `title` | text | Judul materi |
+| `description`| text | Deskripsi materi |
+| `file_url` | text | Link file materi di Storage |
+| `category` | text | Kategori materi (Kelas/Umum) |
+| `is_favorite`| boolean | Status favorit |
+
+---
+
+## 📖 Dokumentasi API
+Aplikasi menggunakan **Supabase Flutter SDK** untuk interaksi data:
+*   **Auth:** `Supabase.instance.client.auth` (Login & Register)
+*   **Database:** `Supabase.instance.client.from('materials')` (CRUD Materi)
+*   **Storage:** `Supabase.instance.client.storage.from('material_files')` (Upload File)
+
+---
+
+## 🛠️ Tech Stack
+*   **Frontend:** Flutter (Dart)
+*   **State Management:** Provider
+*   **Backend:** Supabase (Auth, Database, Storage)

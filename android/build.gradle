@@ -13,6 +13,31 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+subprojects {
+    // Cara aman untuk konfigurasi semua plugin baik yang sudah dievaluasi maupun belum
+    def configureAndroidProject = { proj ->
+        if (proj.hasProperty('android')) {
+            proj.android {
+                compileOptions {
+                    sourceCompatibility JavaVersion.VERSION_17
+                    targetCompatibility JavaVersion.VERSION_17
+                }
+            }
+        }
+        proj.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+            kotlinOptions {
+                jvmTarget = "17"
+            }
+        }
+    }
+
+    if (project.state.executed) {
+        configureAndroidProject(project)
+    } else {
+        project.afterEvaluate { configureAndroidProject(it) }
+    }
+}
+
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }

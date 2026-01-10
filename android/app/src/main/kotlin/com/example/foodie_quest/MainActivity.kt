@@ -1,4 +1,4 @@
-package com.example.foodie_quest
+package com.example.MaterKu
 
 import io.flutter.embedding.android.FlutterActivity
 
